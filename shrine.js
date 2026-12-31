@@ -22,8 +22,8 @@
  function bow(){
    if(phase===1){phase=2;anim('doublebow');status.textContent='次は、二回拍手をしましょう。';step.textContent='拍手する（1/2）';}
    else if(phase===2){play(clap,.85);anim('clapping');claps++;if(claps===1){step.textContent='拍手する（2/2）';status.textContent='もう一度、心を込めて。';}else{phase=3;step.textContent='最後に一礼する';status.textContent='最後に一礼。心静かに願いごとを。';}}
-   else if(phase===3){phase=4;panel.classList.remove('doublebow');anim('bowing');panel.classList.add('blessed');title.textContent='福が訪れますように';status.textContent='参拝できました。2027年、笑顔あふれる一年を。';step.textContent='年賀状へ戻る';ring.disabled=false;}
-   else if(phase===4)leave();
+   else if(phase===3){phase=4;panel.classList.remove('doublebow');anim('bowing');panel.classList.add('blessed');title.textContent='福が訪れますように';status.textContent='参拝できました。2027年、笑顔あふれる一年を。';step.textContent='八福神のお守りを受け取る';ring.disabled=false;setTimeout(()=>{if(phase===4&&!panel.hidden){leave();window.openFortune?.()}},1250);}
+   else if(phase===4){leave();window.openFortune?.()}
  }
  openBtn.addEventListener('click',start);close.addEventListener('click',leave);ring.addEventListener('click',bell);step.addEventListener('click',bow);
  stage.addEventListener('click',e=>{if(panel.hidden&&(e.target.closest('.compat-lamb')||e.target.id==='scene'&&stage.classList.contains('ready')))start(e)});
