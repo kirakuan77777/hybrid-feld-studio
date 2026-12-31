@@ -164,7 +164,7 @@ let start=performance.now(),over=false,trackX=0,trackY=0,camX=0,camY=0,muted=tru
 function resize(){let w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=clamp(43*(.7/camera.aspect),43,53);camera.updateProjectionMatrix()}
 const ro=new ResizeObserver(resize);ro.observe(stage);resize();
 function playMusic(){window.playGreetingAudio?.()}
-function reset(withAudio=true){start=performance.now();over=false;celebrateAt=-100;lastMsg='';if(withAudio)playMusic();animating=true}
+function reset(withAudio=true){window.resetShrinePrompt?.();start=performance.now();over=false;celebrateAt=-100;lastMsg='';if(withAudio)playMusic();animating=true}
 document.getElementById('replay').onclick=()=>reset();
 canvas.addEventListener('pointermove',e=>{const r=canvas.getBoundingClientRect();trackX=clamp((e.clientX-r.left)/r.width-.5,-.5,.5);trackY=clamp((e.clientY-r.top)/r.height-.5,-.5,.5)});
 canvas.addEventListener('pointerleave',()=>{trackX=trackY=0});
@@ -175,11 +175,11 @@ function tick(now){
  if(!animating)return;requestAnimationFrame(tick);let raw=(now-start)/1000,t=reduced?10.4:Math.min(raw,10.6);if(!yearLoaded&&t>1.4)addYearFallback();
  // physical paper hinge opens toward top; gold title pops and turns toward viewer.
  panel.rotation.x=lerp(Math.PI/2,-.12,phase(t,.38,2.05));yearGroup.position.set(0,lerp(-.95,1.05,phase(t,1.63,2.65))+.06*Math.sin(t*2)*phase(t,2,3),-.79);let s=phase(t,1.65,2.85);yearGroup.scale.setScalar(.0001+s*(1+.10*Math.sin(t*4.8)*Math.max(0,1-phase(t,2.85,3.55))));yearGroup.rotation.x=-.06*Math.sin(t*3);yearGroup.rotation.y=.10*Math.sin(t*1.9)*Math.max(0,1-phase(t,2.8,4));
- lambStep(t);fireworks(t);conf(celebrateAt>-1?Math.min(raw,celebrateAt+5):t);
+ lambStep(t);if(t>=7.4||reduced)window.showShrinePrompt?.();fireworks(t);conf(celebrateAt>-1?Math.min(raw,celebrateAt+5):t);
  camX=lerp(camX,trackX,.055);camY=lerp(camY,trackY,.055);const open=phase(t,0,2.7),rush=phase(t,3.5,7.4);
  camera.position.set(camX*1.8+lerp(.35,0,open),lerp(6.85,5.35,open)-rush*.55+camY*.4,lerp(13.6,11.5,open)-rush*.66);
  camera.lookAt(0,lerp(.25,1.48,open),.1+rush*.65);
- if(raw<=10.8&&!reduced){prog.style.transform='scaleX('+clamp(raw/10.6)+')';if(raw<1.6)showMsg('金色の封筒を開いています…');else if(raw<4)showMsg('2027年の幸せが飛び出します。');else if(raw<7.8)showMsg('羊をタッチして、初詣へ。');else showMsg('世界に、笑顔と幸せを。')}
+ if(raw<=10.8&&!reduced){prog.style.transform='scaleX('+clamp(raw/10.6)+')';if(raw<1.6)showMsg('金色の封筒を開いています…');else if(raw<4)showMsg('2027年の幸せが飛び出します。');else if(raw<7.8)showMsg('世界に、笑顔と幸せを。');else showMsg('世界に、笑顔と幸せを。')}
  else if(!over){over=true;prog.style.transform='scaleX(1)';showMsg('世界に、笑顔と幸せを。もう一度開けます。')}
  renderer.render(scene,camera)
 }

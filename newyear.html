@@ -69,7 +69,7 @@ header{position:relative;text-align:center;z-index:3;padding:clamp(13px,3.2svh,2
 .creator-link{display:flex;align-items:center;gap:12px;text-align:left;margin:12px 0 6px;border-radius:16px;padding:16px 13px;background:linear-gradient(125deg,#183747,#426b72);color:#fff8e6;box-shadow:0 8px 23px #28485055;border:1px solid #dfc07a;min-height:86px;transition:transform .2s}
 .creator-link:hover{transform:translateY(-2px)}.creator-mark{flex:0 0 42px;width:42px;height:42px;display:grid;place-content:center;grid-auto-flow:column;align-items:center;background:#f3d28f;border-radius:12px;color:#183747;font:900 20px Arial;letter-spacing:-.12em}.creator-mark span{color:#9a602a;margin-left:1px}.creator-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:5px}.creator-copy small{font-size:9px;font-weight:700;letter-spacing:.12em;color:#f3d29b}.creator-copy strong{font-size:clamp(13px,3.5vw,17px);white-space:normal;line-height:1.4;color:#fff9ec}.creator-copy>span{font-size:11px;color:#e5ede7}.creator-lens{font-size:23px;color:#f6d795}
 </style>
-<link rel="stylesheet" href="fortune.css?v=9">
+<link rel="stylesheet" href="fortune.css?v=10">
 </head>
 <body><main class="wrap">
 <header><p class="tiny">A GIFT OF HAPPINESS</p><h1 class="display">HAPPY NEW YEAR</h1><p class="tag">あなたへ、2027年の幸せを。</p></header>
@@ -83,7 +83,7 @@ header{position:relative;text-align:center;z-index:3;padding:clamp(13px,3.2svh,2
 <video id="fallback" muted playsinline preload="none" controls poster="cover-mobile.jpg" aria-label="飛び出す年賀状の動画"></video>
 <div class="loading" id="loading">年賀状を開く準備をしています…</div>
 <div class="stage-label" id="stageLabel">金色の封筒から、幸せが飛び出します。<div class="progress" aria-hidden="true"><span id="prog"></span></div></div>
-<button type="button" id="stageShrineOpen" class="stage-entry"><span aria-hidden="true">⛩</span> タップして初詣・八福神のお守り</button>
+<button type="button" id="shrineOpen" class="stage-entry" hidden><span class="entry-icon" aria-hidden="true">⛩</span><span><strong>初詣へ</strong><small>八福神のお守りを受け取る</small></span></button>
 <section id="shrine" class="shrine" hidden role="dialog" aria-label="新春の初詣">
 <div class="shrine-art"></div><div class="shrine-light" aria-hidden="true"></div>
 <div class="shrine-top"><div class="shrine-kicker">A BLESSING FOR 2027</div><h2 id="shrineTitle">新春の初詣</h2></div>
@@ -102,7 +102,7 @@ header{position:relative;text-align:center;z-index:3;padding:clamp(13px,3.2svh,2
 </section>
 <section class="greeting"><h2>あけましておめでとうございます</h2><p>笑顔いっぱいの一年になりますように。</p>
 <div class="tools">
-<button type="button" class="btn shrine-entry" id="shrineOpen"><span class="entry-icon" aria-hidden="true">⛩</span><span><strong>羊といっしょに初詣</strong><small>八福神のお守り8種類を無料で受け取る</small></span></button>
+
 <a class="btn mainbtn" id="lineShare" href="https://line.me/R/share?text=2027" rel="noopener"><span class="line-icon" aria-hidden="true">LINE</span>LINEでこの年賀状を贈る</a>
 
 <button type="button" class="btn mute-btn" id="sound" aria-pressed="false">♫ 音を消す</button><button type="button" class="btn" id="replay" hidden>もう一度開く</button>
@@ -140,11 +140,13 @@ let statusEl=document.getElementById('status');let field=document.getElementById
 async function copylink(){try{await navigator.clipboard.writeText(canonical);statusEl.textContent='リンクをコピーしました。LINEのトークへ貼り付けてください。'}catch(e){field.value=canonical;field.classList.add('show');field.focus();field.select();try{if(document.execCommand('copy')){statusEl.textContent='リンクをコピーしました。';return}}catch{}statusEl.textContent='表示したリンクを長押ししてコピーしてください。'}}
 document.getElementById('copy').onclick=copylink;
 document.getElementById('share').onclick=async()=>{if(navigator.share){try{await navigator.share({title:'2027年の飛び出す年賀状',text:'あけましておめでとうございます！',url:canonical});statusEl.textContent='共有メニューを開きました。'}catch(e){if(e.name!=='AbortError')copylink()}}else copylink()};
-window.cardFallback=function(){if(window.startCompat)window.startCompat();else document.getElementById('stage').classList.add('posterOnly')};
+window.resetShrinePrompt=function(){document.getElementById('shrineOpen').hidden=true;document.getElementById('stage').classList.remove('prayer-ready')};
+window.showShrinePrompt=function(){const b=document.getElementById('shrineOpen');if(!b.hidden)return;b.hidden=false;document.getElementById('stage').classList.add('prayer-ready')};
+window.cardFallback=function(){if(window.startCompat)window.startCompat();else{document.getElementById('stage').classList.add('posterOnly');window.showShrinePrompt()}};
 window.setTimeout(()=>{if(!window.cardReady&&!document.getElementById('stage').classList.contains('fallback'))window.cardFallback()},12000);
 </script>
-<script src="compat.js?v=8"></script>
-<script>if(location.search.includes('mode=3d')){document.getElementById('mode3d').href='newyear.html';document.getElementById('mode3d').textContent='立体カードに戻る';import('./app.js?v=8').catch(()=>window.cardFallback())}else window.startCompat()</script>
-<script src="shrine.js?v=9"></script>
-<script src="fortune.js?v=9"></script>
+<script src="compat.js?v=10"></script>
+<script>if(location.search.includes('mode=3d')){document.getElementById('mode3d').href='newyear.html';document.getElementById('mode3d').textContent='立体カードに戻る';import('./app.js?v=10').catch(()=>window.cardFallback())}else window.startCompat()</script>
+<script src="shrine.js?v=10"></script>
+<script src="fortune.js?v=10"></script>
 </body></html>

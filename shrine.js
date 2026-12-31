@@ -26,6 +26,5 @@
    else if(phase===4){leave();window.openFortune?.()}
  }
  openBtn.addEventListener('click',start);close.addEventListener('click',leave);ring.addEventListener('click',bell);step.addEventListener('click',bow);
- stage.addEventListener('click',e=>{if(panel.hidden&&(e.target.closest('.compat-lamb')||e.target.id==='scene'&&stage.classList.contains('ready')))start(e)});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)leave()});
 })();

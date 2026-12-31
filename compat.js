@@ -56,12 +56,13 @@ function draw(now){
  }
  cx.globalAlpha=1;cx.shadowBlur=0;extra=extra.filter(b=>t-b.t<1.9);
  const p=document.getElementById('prog');if(p)p.style.transform='scaleX('+Math.min(1,t/9)+')';
- let next=t<1.5?'年賀状を開いています…':t<3.7?'2027年の幸せが飛び出します。':t<8.5?'羊をタッチして、初詣へ。':'世界に、笑顔と幸せを。';
+ if(t>=6.1||reduced)window.showShrinePrompt?.();
+ let next=t<1.5?'年賀状を開いています…':t<3.7?'2027年の幸せが飛び出します。':'世界に、笑顔と幸せを。';
  if(label.firstChild.textContent!==next)label.firstChild.textContent=next;
  if(t<10||extra.length>0)frame=requestAnimationFrame(draw);
 }
 function playAudio(){window.playGreetingAudio?.()}
-function reset(withAudio=true){cancelAnimationFrame(frame);start=performance.now();extra=[];c.classList.remove('playing','reduced');void c.offsetWidth;c.classList.add(reduced?'reduced':'playing');if(withAudio)playAudio();resize();updateLambs(reduced?11:0);frame=requestAnimationFrame(draw)}
+function reset(withAudio=true){window.resetShrinePrompt?.();cancelAnimationFrame(frame);start=performance.now();extra=[];c.classList.remove('playing','reduced');void c.offsetWidth;c.classList.add(reduced?'reduced':'playing');if(withAudio)playAudio();resize();updateLambs(reduced?11:0);frame=requestAnimationFrame(draw)}
 window.stopCompat=function(){active=false;cancelAnimationFrame(frame);music.pause()};
 window.startCompat=function(){
  if(active)return;active=true;st.classList.remove('ready','fallback','posterOnly');st.classList.add('compat-ready');window.cardReady=true;
