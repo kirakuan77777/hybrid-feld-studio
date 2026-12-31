@@ -15,3 +15,10 @@
 .fortune-studio{display:flex;text-align:left;align-items:center;gap:14px;width:min(100%,480px);margin:24px auto 18px;padding:16px 15px;color:#fff9e7;text-decoration:none;border-radius:18px;border:1px solid #d9b773;background:linear-gradient(125deg,#183747,#426b72);box-shadow:0 8px 20px #28485044}.fortune-studio-mark{display:grid;place-items:center;background:#f3d28f;color:#183747;font:bold 20px Arial;width:44px;height:44px;flex:none;border-radius:12px}.fortune-studio strong{display:block;font-size:clamp(13px,3.7vw,16px);margin:5px 0}.fortune-studio small{display:block;color:#f4d69c;font-size:10px;letter-spacing:.1em}.fortune-studio em{display:block;font-size:12px;color:#e7eee9;font-style:normal}
 
 .fellows-join{display:block;border-radius:16px;background:linear-gradient(120deg,#193c4c,#386d70);padding:14px 10px;color:#fff9e8;text-decoration:none;border:1px solid #d5b56c;box-shadow:0 6px 15px #2d535333;text-align:center}.fellows-join strong{display:block;font-size:16px;letter-spacing:.02em}.fellows-join small{display:block;font-size:12px;margin-top:5px;color:#f7dba0}.fellows-join:hover{filter:brightness(1.12)}
+
+.fortune-detail-mode .fortune-studio,.fortune-detail-mode .fortune-wrap>.fortune-note,.fortune-detail-mode #fortuneExit{display:none}
+.fortune [hidden]{display:none!important}.fortune-save{width:100%;cursor:pointer}.fortune-save:disabled{opacity:.6;cursor:wait}
+.fellows-form{text-align:left;background:#fffdf5;padding:18px;border:1px solid #dfb77c;border-radius:18px}
+.fellows-form h3{font-size:20px;text-align:center;margin:2px 0 10px}.fellows-form label{display:block;font-weight:bold;font-size:14px}
+.fellows-form input{display:block;width:100%;min-height:48px;margin:6px 0 12px;padding:10px 12px;border:1px solid #a98c59;border-radius:8px;background:white;font:inherit;font-size:16px;color:#473321}
+.fellows-form .fellows-terms{font-size:12px;line-height:1.65;color:#6f5f4a}.fellows-status{font-size:14px!important;color:#6c4c2f}
